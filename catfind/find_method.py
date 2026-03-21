@@ -45,6 +45,7 @@ def cat_standard(arr, target):
 
 # --- 3. CATFIND ADAPTIVE (Ultimate Version) ---
 # Immune to exponential/skewed distribution. Guaranteed not to be slower than Binary Search.
+# Optimized version aiming for faster average case than traditional binary search.
 def cat_adaptive(arr, target):
     n = len(arr)
     if not n: return -1
@@ -53,25 +54,48 @@ def cat_adaptive(arr, target):
 
     if target < v_lo or target > v_hi: return -1
 
+    # Handle single element array case or all elements are the same
+    if v_hi == v_lo: # All elements are the same or only one element
+        return 0 if arr[0] == target else -1
+
     # Step 1: Interpolation Jump
-    pos = int((target - v_lo) * (n - 1) / (v_hi - v_lo))
+    pos = int(lo + (hi - lo) * (target - v_lo) / (v_hi - v_lo))
+
+    # Clamp pos to stay within bounds [lo, hi]
+    pos = max(lo, min(pos, hi))
+
     if arr[pos] == target: return pos
+
+    # Small local linear scan around 'pos' (Pounce for immediate vicinity)
+    # This can catch targets quickly if interpolation was nearly perfect, improving O(1) cases.
+    POUNCE_RANGE = 5 # arbitrary small number, could be tuned
+    for i in range(1, POUNCE_RANGE + 1):
+        # Check forward
+        if pos + i <= hi and arr[pos + i] == target:
+            return pos + i
+        # Check backward
+        if pos - i >= lo and arr[pos - i] == target:
+            return pos - i
 
     # Step 2: Exponential Probing (Adaptive Pounce)
     # Quickly brackets the target even if the guess is millions of units away
     b = 1 # bound
     if arr[pos] < target:
-        l, r = pos, n - 1
-        while l + b < r and arr[l + b] < target:
-            l += b
+        # Search forward from pos
+        current_lo = pos
+        current_hi = hi
+        while current_lo + b <= current_hi and arr[current_lo + b] < target:
+            current_lo += b
             b <<= 1
-        lo, hi = l, min(l + b, r)
-    else:
-        l, r = 0, pos
-        while r - b > l and arr[r - b] > target:
-            r -= b
+        lo, hi = current_lo, min(current_lo + b, current_hi)
+    else: # arr[pos] > target
+        # Search backward from pos
+        current_lo = lo
+        current_hi = pos
+        while current_hi - b >= current_lo and arr[current_hi - b] > target:
+            current_hi -= b
             b <<= 1
-        lo, hi = max(r - b, l), r
+        lo, hi = max(current_hi - b, current_lo), current_hi
 
     # Step 3: Minimal Binary Search on the discovered tiny range
     while lo <= hi:
@@ -80,6 +104,7 @@ def cat_adaptive(arr, target):
         if arr[m] < target: lo = m + 1
         else: hi = m - 1
     return -1
+
 
 # --- 4. CATFIND ADAPTIVE (For CP) ---
 # The Adaptive version compressed for fast coding in competitive matches.
