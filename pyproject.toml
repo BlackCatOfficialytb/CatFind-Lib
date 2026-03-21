@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "catfind"
+version = "0.0.1.dev20260321132031"
+description = "Fast search algorithms combining Interpolation Search with Exponential Probing"
+readme = "README.md"
+license = "CC0-1.0"
+requires-python = ">=3.7"
+authors = [
+    { name = "BlackCatOfficialytb" },
+]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+[project.urls]
+Homepage = "https://github.com/BlackCatOfficialytb/CatFind-Lib"
+Repository = "https://github.com/BlackCatOfficialytb/CatFind-Lib"
+
+[tool.setuptools.packages.find]
+include = ["catfind*"]

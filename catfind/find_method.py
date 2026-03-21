@@ -1,8 +1,9 @@
-import math
 """
 Main Logic of CatFind
 (refined by AI)
 """
+
+
 # --- 1. CATFIND LITE (For Competitive Programming) ---
 # Ultra-minimal, priority on typing speed and raw performance (O(1) avg).
 def cat_lite(a, x):
@@ -28,11 +29,11 @@ def cat_standard(arr, target):
     if n == 0: return -1
     v_min, v_max = arr[0], arr[-1]
     if target < v_min or target > v_max: return -1
-    
+
     # Calculate jump position
     pos = int((target - v_min) * (n - 1) / (v_max - v_min))
     if arr[pos] == target: return pos
-    
+
     # Binary search fallback on the remaining side for total reliability
     l, r = (pos, n-1) if arr[pos] < target else (0, pos)
     while l <= r:
@@ -49,9 +50,9 @@ def cat_adaptive(arr, target):
     if not n: return -1
     lo, hi = 0, n - 1
     v_lo, v_hi = arr[0], arr[-1]
-    
+
     if target < v_lo or target > v_hi: return -1
-    
+
     # Step 1: Interpolation Jump
     pos = int((target - v_lo) * (n - 1) / (v_hi - v_lo))
     if arr[pos] == target: return pos
