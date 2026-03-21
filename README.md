@@ -43,3 +43,9 @@ Yea so i jumped to gemini and cooking until i made these (I'm not vibe coded the
 ## License
 
 You are f**king allowed to use full of them
+
+## Contact
+
+Discord: dsc.gg/blackcatofficial Or dsc.gg/quackcommunity
+
+Email: quanvm0501alt1@tutamail.com
