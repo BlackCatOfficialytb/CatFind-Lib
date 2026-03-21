@@ -38,8 +38,9 @@ And i'm think if we combined together, how fast it is?
 
 Yea so i jumped to gemini and cooking until i made these (I'm not vibe coded these I just using it as a tool to make the better code and benchmarking it)
 
-## Benchmarking (soon)
-
+## Benchmarking 
+<img width="2190" height="732" alt="bench1" src="https://github.com/user-attachments/assets/5cc27283-22bc-4173-a8c2-323e66c68413" />
+<img width="2190" height="732" alt="bench2" src="https://github.com/user-attachments/assets/599e5c52-cac2-44e0-9dbc-c38a47c51fb8" />
 ## License
 
 You are f**king allowed to use full of them
