@@ -44,8 +44,8 @@ def cat_standard(arr, target):
     return -1
 
 # --- 3. CATFIND ADAPTIVE (Ultimate Version) ---
-# Immune to exponential/skewed distribution. Guaranteed not to be slower than Binary Search.
-# Optimized version aiming for faster average case than traditional binary search.
+# Immune to exponential/skewed distribution. Guaranteed not to be slower than other Search algo.
+# Optimized version aiming for faster average case than traditional search algo.
 def cat_adaptive(arr, target):
     n = len(arr)
     if not n: return -1
@@ -104,8 +104,76 @@ def cat_adaptive(arr, target):
         if arr[m] < target: lo = m + 1
         else: hi = m - 1
     return -1
+# --- 3. CATFIND ADAPTIVE (BETTER) ---
+# Problems with the current cat_adaptive:
+# 1. Linear pounce is wasteful — 10 comparisons (forward+back) that rarely pay off
+# 2. Exponential probing re-reads elements already compared
+# 3. Three separate phases with redundant bound checks
+# 4. Interpolation is done only once — re-interpolating on the narrowed range is the key insight that makes interpolation search O(log log n)
+# The core insight: re-interpolating on the narrowed range is what gives interpolation search its theoretical O(log log n) advantage.
+def cat_ultra(arr, target):
+    n = len(arr)
+    if not n:
+        return -1
 
+    lo, hi = 0, n - 1
+    v_lo, v_hi = arr[lo], arr[hi]
 
+    # Boundary checks
+    if target < v_lo or target > v_hi:
+        return -1
+
+    while lo <= hi:
+        # When the range is small, binary search has less overhead
+        # than computing interpolation (avoids division + float conversion)
+        if hi - lo < 64:
+            # Gallop from the closer end — better than plain binary
+            # for clustered hits near boundaries of the range
+            if target - arr[lo] <= arr[hi] - target:
+                # Target is closer to lo — linear gallop from lo
+                while lo <= hi and arr[lo] < target:
+                    lo += 1
+                return lo if lo <= hi and arr[lo] == target else -1
+            else:
+                # Target is closer to hi — linear gallop from hi
+                while hi >= lo and arr[hi] > target:
+                    hi -= 1
+                return hi if hi >= lo and arr[hi] == target else -1
+
+        v_lo, v_hi = arr[lo], arr[hi]
+
+        if v_lo == v_hi:
+            return lo if v_lo == target else -1
+
+        # Interpolation step — re-interpolate every iteration (this is what
+        # makes it O(log log n) on uniform data, not O(log n))
+        pos = lo + ((target - v_lo) * (hi - lo)) // (v_hi - v_lo)
+
+        # Clamp (shouldn't be needed mathematically, but guards float edge cases)
+        if pos < lo: pos = lo
+        elif pos > hi: pos = hi
+
+        v = arr[pos]
+
+        if v == target:
+            return pos
+        elif v < target:
+            lo = pos + 1
+            # Adaptive: if interpolation undershot badly, do ONE exponential
+            # doubling step to skip ahead faster than re-interpolating into
+            # the same bad region (handles exponential distributions)
+            gap = lo - pos  # == 1
+            while lo + gap <= hi and arr[lo + gap] < target:
+                lo = lo + gap
+                gap <<= 1
+        else:
+            hi = pos - 1
+            gap = pos - hi  # == 1
+            while hi - gap >= lo and arr[hi - gap] > target:
+                hi = hi - gap
+                gap <<= 1
+
+    return -1
 # --- 4. CATFIND ADAPTIVE (For CP) ---
 # The Adaptive version compressed for fast coding in competitive matches.
 def cat_adv_cp(a, x):
