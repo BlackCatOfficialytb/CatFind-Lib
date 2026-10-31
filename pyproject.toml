@@ -4,18 +4,22 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "catfind"
-version = "0.0.2.dev20260321225600"
-description = "Fast search algorithms combining Interpolation Search with Exponential Probing"
+version = "0.1.0"
+description = "Fast search algorithms combining Interpolation Search with Exponential Probing (Python, C/C++, Rust and Lua)"
 readme = "README.md"
 license = "CC0-1.0"
 requires-python = ">=3.7"
 authors = [
     { name = "BlackCatOfficialytb" },
 ]
+keywords = ["search", "interpolation-search", "binary-search", "algorithm", "c", "cpp", "rust", "lua"]
 classifiers = [
     "Development Status :: 2 - Pre-Alpha",
     "Intended Audience :: Developers",
     "Programming Language :: Python :: 3",
+    "Programming Language :: C",
+    "Programming Language :: C++",
+    "Programming Language :: Rust",
     "Topic :: Software Development :: Libraries :: Python Modules",
 ]
 

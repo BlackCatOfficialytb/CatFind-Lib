@@ -1,0 +1,20 @@
+[package]
+name = "catfind"
+version = "0.1.0"
+edition = "2021"
+description = "Fast search algorithms combining Interpolation Search with Exponential Probing - Rust port of CatFind"
+license = "CC0-1.0"
+repository = "https://github.com/BlackCatOfficialytb/CatFind-Lib"
+readme = "../README.md"
+keywords = ["search", "interpolation-search", "binary-search", "algorithm"]
+categories = ["algorithms"]
+
+[lib]
+name = "catfind"
+# rlib: normal Rust usage. cdylib: C-ABI binding (cf_* functions) that other
+# languages can dlopen, mirroring c/catfind.h.
+crate-type = ["rlib", "cdylib"]
+
+[profile.release]
+opt-level = 3
+lto = true

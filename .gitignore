@@ -1,3 +1,4 @@
+# --- Python ---
 __pycache__/
 *.py[cod]
 *$py.class
@@ -10,6 +11,22 @@ build/
 venv/
 env/
 .env
-*.so
 .tox/
 .pytest_cache/
+
+# --- C/C++ ---
+*.o
+*.a
+*.so
+c/test_catfind
+c/test_catfindpp
+c/libcatfind.*
+c/catfind.o
+
+# --- Rust ---
+rust/target/
+rust/Cargo.lock
+
+# --- misc ---
+*.swp
+.DS_Store

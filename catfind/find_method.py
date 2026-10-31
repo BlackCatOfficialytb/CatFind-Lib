@@ -9,6 +9,8 @@ Main Logic of CatFind
 def cat_lite(a, x):
     n = len(a)
     if not n or x < a[0] or x > a[-1]: return -1
+    if a[0] == a[-1]:  # all elements equal: interpolation would divide by 0
+        return 0 if a[0] == x else -1
     # Interpolation jump
     p = int((x - a[0]) * (n - 1) / (a[-1] - a[0]))
     if a[p] == x: return p
@@ -29,6 +31,8 @@ def cat_standard(arr, target):
     if n == 0: return -1
     v_min, v_max = arr[0], arr[-1]
     if target < v_min or target > v_max: return -1
+    if v_max == v_min:  # all elements equal: interpolation would divide by 0
+        return 0 if v_min == target else -1
 
     # Calculate jump position
     pos = int((target - v_min) * (n - 1) / (v_max - v_min))
@@ -179,6 +183,8 @@ def cat_ultra(arr, target):
 def cat_adv_cp(a, x):
     n = len(a)
     if not n or x < a[0] or x > a[-1]: return -1
+    if a[0] == a[-1]:  # all elements equal: interpolation would divide by 0
+        return 0 if a[0] == x else -1
     l, r = 0, n - 1
     p = int((x - a[0]) * (r) / (a[-1] - a[0]))
     if a[p] == x: return p
